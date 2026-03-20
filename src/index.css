@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+
+/* 手动主题：html.dark 与 Tailwind 的 dark: 变体对齐 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * SmartDeck 主题：Theme Factory · Ocean Depths（深海）
+ * 参考 .cursor/skills/theme-factory/themes/ocean-depths.md
+ */
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --theme-canvas: #f1faee;
+  --theme-canvas-b: #e4f2f0;
+  --theme-chrome: #fdfffe;
+  --theme-surface: #ffffff;
+  --theme-surface-muted: #f6faf9;
+  --theme-primary: #2d8b8b;
+  --theme-primary-hover: #257171;
+  --theme-accent: #a8dadc;
+  --theme-accent-strong: #7ec4c4;
+  --theme-text: #1a2332;
+  --theme-text-secondary: #2c3d4d;
+  --theme-text-muted: #5a6b78;
+  --theme-border: #b8d9d9;
+  --theme-ring: #2d8b8b;
+  --theme-nav-active-bg: #cfe9e9;
+  --theme-nav-active-border: #2d8b8b;
+
+  /* 学习卡片：略偏暖的纸感正面 + 可区分的背面 */
+  --theme-card-shell-border: color-mix(in srgb, var(--theme-border) 70%, var(--theme-primary) 18%);
+  --theme-card-shell-bg: color-mix(in srgb, var(--theme-surface) 97%, var(--theme-canvas) 3%);
+  --theme-card-shadow: 0 20px 44px -20px color-mix(in srgb, var(--theme-primary) 18%, transparent);
+  --theme-card-front-from: var(--theme-surface);
+  --theme-card-front-via: color-mix(in srgb, var(--theme-surface-muted) 55%, var(--theme-surface));
+  --theme-card-front-to: color-mix(in srgb, var(--theme-accent) 11%, var(--theme-surface));
+  --theme-card-back-from: color-mix(in srgb, var(--theme-accent) 14%, var(--theme-surface));
+  --theme-card-back-via: var(--theme-surface);
+  --theme-card-back-to: color-mix(in srgb, var(--theme-primary) 7%, var(--theme-surface));
+}
+
+.dark {
+  --theme-canvas: #1a2332;
+  --theme-canvas-b: #141c28;
+  --theme-chrome: #1f2c3c;
+  --theme-surface: #243041;
+  --theme-surface-muted: #1e2a38;
+  --theme-primary: #52b8b8;
+  --theme-primary-hover: #67c9c9;
+  --theme-accent: #7aacb8;
+  --theme-accent-strong: #a8dadc;
+  --theme-text: #f1faee;
+  --theme-text-secondary: #dce8ea;
+  --theme-text-muted: #9eb0bc;
+  --theme-border: #3a4f5e;
+  --theme-ring: #62c9c9;
+  --theme-nav-active-bg: #2a4a52;
+  --theme-nav-active-border: #52b8b8;
+
+  --theme-card-shell-border: color-mix(in srgb, var(--theme-border) 55%, var(--theme-primary) 22%);
+  --theme-card-shell-bg: color-mix(in srgb, var(--theme-surface) 92%, var(--theme-canvas-b) 8%);
+  --theme-card-shadow: 0 22px 50px -18px color-mix(in srgb, var(--theme-primary) 32%, transparent);
+  --theme-card-front-from: color-mix(in srgb, var(--theme-surface) 88%, var(--theme-chrome) 12%);
+  --theme-card-front-via: var(--theme-surface);
+  --theme-card-front-to: color-mix(in srgb, var(--theme-accent) 16%, var(--theme-surface));
+  --theme-card-back-from: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-surface-muted));
+  --theme-card-back-via: var(--theme-surface);
+  --theme-card-back-to: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-surface));
+}
+
+/*
+ * JS 未执行前：无 .dark/.light 时深色系统仍用深色 token（避免首屏闪浅色）。
+ * 显式浅色会加 .light，避免被本媒体查询覆盖。
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not(.dark):not(.light) {
+    --theme-canvas: #1a2332;
+    --theme-canvas-b: #141c28;
+    --theme-chrome: #1f2c3c;
+    --theme-surface: #243041;
+    --theme-surface-muted: #1e2a38;
+    --theme-primary: #52b8b8;
+    --theme-primary-hover: #67c9c9;
+    --theme-accent: #7aacb8;
+    --theme-accent-strong: #a8dadc;
+    --theme-text: #f1faee;
+    --theme-text-secondary: #dce8ea;
+    --theme-text-muted: #9eb0bc;
+    --theme-border: #3a4f5e;
+    --theme-ring: #62c9c9;
+    --theme-nav-active-bg: #2a4a52;
+    --theme-nav-active-border: #52b8b8;
+
+    --theme-card-shell-border: color-mix(in srgb, var(--theme-border) 55%, var(--theme-primary) 22%);
+    --theme-card-shell-bg: color-mix(in srgb, var(--theme-surface) 92%, var(--theme-canvas-b) 8%);
+    --theme-card-shadow: 0 22px 50px -18px color-mix(in srgb, var(--theme-primary) 32%, transparent);
+    --theme-card-front-from: color-mix(in srgb, var(--theme-surface) 88%, var(--theme-chrome) 12%);
+    --theme-card-front-via: var(--theme-surface);
+    --theme-card-front-to: color-mix(in srgb, var(--theme-accent) 16%, var(--theme-surface));
+    --theme-card-back-from: color-mix(in srgb, var(--theme-accent) 12%, var(--theme-surface-muted));
+    --theme-card-back-via: var(--theme-surface);
+    --theme-card-back-to: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-surface));
+  }
+}
+
+html {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  color: var(--theme-text);
+}
+
+#root {
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* 主内容区可滚动但隐藏滚动条（仍支持滚轮 / 触摸滑动） */
+.main-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.main-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * 卡片正文区：由 JS 在溢出时设为 overflow-y: auto；默认 hidden。
+ * 隐藏滚动条（仍支持滚轮 / 触摸滑动）；勿加 touch-pan-y，部分 WebKit 易出滚动槽。
+ */
+.card-body-scroll {
+  overflow-x: clip;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.card-body-scroll--active {
+  overscroll-behavior-y: contain;
+}
+
+.card-body-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

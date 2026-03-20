@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "decks": [
+    {
+      "id": "sample",
+      "title": "示例题库",
+      "description": "演示 SmartDeck 的题目结构、双模式学习与费曼引导。",
+      "tags": ["demo", "入门"],
+      "itemCount": 4,
+      "version": 2,
+      "file": "sample.json",
+      "samplePreview": [
+        "什么是闭包？",
+        "HTTP 与 HTTPS 的区别？",
+        "费曼学习法的三个步骤？",
+        "学习卡片里的解析支持哪些 Markdown？"
+      ]
+    },
+    {
+      "id": "frontend-interview",
+      "title": "前端面试题库",
+      "description": "覆盖 HTML/CSS、JavaScript、浏览器、网络、React、性能与可访问性等常见面试考点。",
+      "tags": ["前端", "面试", "JavaScript", "React", "浏览器", "性能"],
+      "itemCount": 31,
+      "version": 1,
+      "file": "frontend-interview.json",
+      "samplePreview": [
+        "标准盒模型与 IE 盒模型（border-box）有何区别？何时用哪个？",
+        "简述浏览器中 JavaScript 的事件循环（event loop）。",
+        "React Fiber 架构主要解决了什么问题？",
+        "Core Web Vitals 常见指标有哪些？各自衡量什么？",
+        "XSS 有哪些类型？前端如何配合防范？"
+      ]
+    }
+  ]
+}

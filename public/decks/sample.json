@@ -1,0 +1,59 @@
+{
+  "id": "sample",
+  "title": "示例题库",
+  "description": "用于本地与线上演示。",
+  "version": 2,
+  "language": "zh",
+  "tags": ["demo"],
+  "items": [
+    {
+      "id": "sample-closure",
+      "tags": ["JavaScript"],
+      "question": {
+        "type": "text",
+        "content": "什么是闭包（closure）？"
+      },
+      "answer": {
+        "type": "text",
+        "content": "闭包是函数与其词法环境的组合：内层函数可以访问外层函数的变量，即使外层已返回。常用于封装私有状态与工厂函数。"
+      },
+      "feynmanPrompt": "用「函数里套函数」类比，向完全不懂编程的人解释闭包。"
+    },
+    {
+      "id": "sample-http",
+      "tags": ["网络"],
+      "question": {
+        "type": "text",
+        "content": "HTTP 与 HTTPS 的主要区别？"
+      },
+      "answer": {
+        "type": "text",
+        "content": "HTTPS 在 HTTP 之上增加 TLS/SSL 加密与身份校验，保护传输机密性与完整性。"
+      }
+    },
+    {
+      "id": "sample-feynman",
+      "tags": ["学习方法"],
+      "question": {
+        "type": "text",
+        "content": "费曼学习法通常包含哪几步？"
+      },
+      "answer": {
+        "type": "text",
+        "content": "选择概念 → 用简单语言讲解 → 发现卡壳处并回到材料补强 → 类比与简化直到流畅。"
+      }
+    },
+    {
+      "id": "sample-markdown",
+      "tags": ["演示", "Markdown"],
+      "question": {
+        "type": "text",
+        "content": "学习卡片里的解析支持哪些 Markdown？"
+      },
+      "answer": {
+        "type": "text",
+        "content": "题面与解析均按 **GitHub Flavored Markdown** 渲染，例如：\n\n- 列表与 **加粗** / *强调*\n- 行内代码：`const x = 1`\n\n代码块：\n\n```ts\nfunction add(a: number, b: number) {\n  return a + b\n}\n```\n\n流程图（`mermaid` 代码块）：\n\n```mermaid\nflowchart LR\n  A[题干] --> B[思考]\n  B --> C[翻面核对]\n```"
+      }
+    }
+  ]
+}

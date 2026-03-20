@@ -1,0 +1,291 @@
+{
+  "id": "frontend-interview",
+  "title": "前端面试题库",
+  "description": "覆盖 HTML/CSS、JavaScript、浏览器、网络、React、性能与可访问性等常见面试考点，适合系统复习与费曼式口述。",
+  "version": 1,
+  "language": "zh",
+  "tags": ["前端", "面试", "JavaScript", "React", "浏览器", "性能"],
+  "items": [
+    {
+      "id": "fe-int-box-model",
+      "tags": ["CSS"],
+      "question": { "type": "text", "content": "标准盒模型与 IE 盒模型（border-box）有何区别？何时用哪个？" },
+      "answer": {
+        "type": "text",
+        "content": "content-box：width/height 只算内容区，padding/border 额外加总。border-box：width/height 包含 padding 与 border，内容区会向内收缩。现代布局普遍用 border-box（全局 box-sizing）更易控宽高与响应式。"
+      },
+      "feynmanPrompt": "用「量房间面积是否含墙厚」类比，向非技术人员解释两种盒模型。"
+    },
+    {
+      "id": "fe-int-reflow-repaint",
+      "tags": ["浏览器", "性能"],
+      "question": { "type": "text", "content": "重排（reflow/layout）与重绘（repaint）的区别？哪些操作更容易触发重排？" },
+      "answer": {
+        "type": "text",
+        "content": "重排会重新计算几何与布局，可能连锁影响后续节点；重绘只更新像素外观，布局不变。改尺寸、位置、display、字体、内容增删等常触发重排；改 color、visibility（部分情况）等多为重绘。减少重排：批量读写分离、用 transform/opacity 做动画、避免强制同步布局。"
+      }
+    },
+    {
+      "id": "fe-int-flex-vs-grid",
+      "tags": ["CSS", "布局"],
+      "question": { "type": "text", "content": "Flexbox 与 CSS Grid 各自更适合什么场景？" },
+      "answer": {
+        "type": "text",
+        "content": "Flex 擅长一维排列（单行或单列的主轴分配、对齐、伸缩），适合导航、工具条、等分列表。Grid 擅长二维区域划分（行列表头、复杂版面、跨行跨列），适合整页骨架与仪表盘。二者常组合使用。"
+      }
+    },
+    {
+      "id": "fe-int-stacking-context",
+      "tags": ["CSS"],
+      "question": { "type": "text", "content": "什么是层叠上下文（stacking context）？常见创建条件有哪些？" },
+      "answer": {
+        "type": "text",
+        "content": "层叠上下文是 z-index 比较的作用域：子元素只在同一上下文内与兄弟比层级。常见创建：根元素、position 非 static 且 z-index 非 auto、opacity<1、transform/filter 非 none、flex/grid 子项且 z-index 非 auto、isolation:isolate 等。调试 z-index 异常时要先找上下文边界。"
+      }
+    },
+    {
+      "id": "fe-int-event-delegation",
+      "tags": ["JavaScript", "DOM"],
+      "question": { "type": "text", "content": "事件委托是什么？有什么好处？" },
+      "answer": {
+        "type": "text",
+        "content": "把子元素事件监听绑在共同祖先上，利用冒泡（或捕获）在父级统一处理。好处：动态增删子节点无需逐个绑监听、内存占用更少、代码更集中。需注意事件目标判断与可选的 stopPropagation 影响。"
+      }
+    },
+    {
+      "id": "fe-int-event-loop",
+      "tags": ["JavaScript", "浏览器"],
+      "question": { "type": "text", "content": "简述浏览器中 JavaScript 的事件循环（event loop）。" },
+      "answer": {
+        "type": "text",
+        "content": "JS 单线程：调用栈执行同步代码；异步任务入宿主队列。宏任务队列（如 setTimeout、I/O）与微任务队列（如 Promise.then、queueMicrotask）配合：一般流程为执行一个宏任务 → 清空微任务队列 → 渲染（若需要）→ 下一个宏任务。理解它有助于解释执行顺序与「为何 setTimeout(0) 仍晚于微任务」。"
+      },
+      "feynmanPrompt": "用「餐厅点菜与后厨出餐顺序」类比宏任务与微任务。"
+    },
+    {
+      "id": "fe-int-promise-async",
+      "tags": ["JavaScript"],
+      "question": { "type": "text", "content": "Promise 与 async/await 的关系？async 函数返回值是什么？" },
+      "answer": {
+        "type": "text",
+        "content": "async/await 是 Promise 的语法糖：async 函数始终返回一个 Promise；函数内 await 会暂停当前 async 函数（非阻塞整个线程），等待 Promise settled。错误可用 try/catch 捕获 await 的 rejection。链式 .then 与 await 可互换风格，注意并行要用 Promise.all 等。"
+      }
+    },
+    {
+      "id": "fe-int-closure-module",
+      "tags": ["JavaScript"],
+      "question": { "type": "text", "content": "闭包在前端工程中有哪些典型用途？" },
+      "answer": {
+        "type": "text",
+        "content": "封装私有变量（模块模式）、柯里化与偏函数、防抖节流内部保存计时器、React hooks 闭包捕获渲染期状态、事件回调记住上下文。注意内存：长生命周期引用可能导致旧闭包持有大对象。"
+      }
+    },
+    {
+      "id": "fe-int-this-binding",
+      "tags": ["JavaScript"],
+      "question": { "type": "text", "content": "非严格模式下 this 的绑定规则（常见几种）？" },
+      "answer": {
+        "type": "text",
+        "content": "默认调用指向全局（浏览器为 window）；方法调用指向调用主体；call/apply/bind 显式绑定；new 指向新对象；箭头函数无自身 this，继承词法 this。严格模式默认 this 为 undefined。类方法若作为回调传递常需 bind 或箭头包装。"
+      }
+    },
+    {
+      "id": "fe-int-prototype",
+      "tags": ["JavaScript"],
+      "question": { "type": "text", "content": "原型链是什么？与 class 语法的关系？" },
+      "answer": {
+        "type": "text",
+        "content": "每个对象有 [[Prototype]]（可用 __proto__ 或 Object.getPrototypeOf 观察），属性查找沿链向上直到 null。函数有 prototype 对象供实例继承。ES6 class 主要是原型继承的语法糖，仍基于 prototype，方法在原型上共享，可通过 extends 继承。"
+      }
+    },
+    {
+      "id": "fe-int-shallow-deep-copy",
+      "tags": ["JavaScript"],
+      "question": { "type": "text", "content": "浅拷贝与深拷贝的区别？各举一种实现方式。" },
+      "answer": {
+        "type": "text",
+        "content": "浅拷贝只复制第一层，嵌套对象仍共享引用；深拷贝递归复制嵌套结构。浅拷贝：{...obj}、Object.assign、数组 slice/concat。深拷贝：structuredClone（现代环境）、JSON 序列化（有函数/Date/循环引用等局限）、手写递归或第三方库。面试常追问循环引用与特殊类型。"
+      }
+    },
+    {
+      "id": "fe-int-debounce-throttle",
+      "tags": ["JavaScript", "性能"],
+      "question": { "type": "text", "content": "防抖（debounce）与节流（throttle）的区别与典型场景？" },
+      "answer": {
+        "type": "text",
+        "content": "防抖：连续触发只认最后一次，延迟结束后执行，适合搜索输入、resize 结束、按钮防连点。节流：固定时间窗口内最多执行一次，适合滚动监听、mousemove 高频事件。二者都减少调用频率，选型看要「等等最后一次」还是「固定节奏采样」。"
+      }
+    },
+    {
+      "id": "fe-int-cors",
+      "tags": ["网络", "安全"],
+      "question": { "type": "text", "content": "什么是 CORS？简单请求与预检请求（preflight）区别？" },
+      "answer": {
+        "type": "text",
+        "content": "跨源资源共享：浏览器通过响应头允许哪些源、方法、头可访问资源。简单请求（如 GET、限定 Content-Type 等）直接发；非简单请求先 OPTIONS 预检，服务器返回 Access-Control-Allow-* 通过后再发真实请求。凭证请求需 Access-Control-Allow-Credentials 与具体 Origin（不能用 *）。"
+      }
+    },
+    {
+      "id": "fe-int-cookie-storage",
+      "tags": ["浏览器", "网络"],
+      "question": { "type": "text", "content": "Cookie、localStorage、sessionStorage 的主要差异？" },
+      "answer": {
+        "type": "text",
+        "content": "Cookie：随 HTTP 请求可携带（受大小与条数限制），可设 HttpOnly/SameSite/Secure；适合会话标识（需注意安全）。localStorage 持久、同源共享、不自动随请求。sessionStorage 标签页/会话级。大体积客户端数据优先考虑 IndexedDB；敏感令牌勿放可被 JS 读取的存储。"
+      }
+    },
+    {
+      "id": "fe-int-xss",
+      "tags": ["安全"],
+      "question": { "type": "text", "content": "XSS 有哪些类型？前端如何配合防范？" },
+      "answer": {
+        "type": "text",
+        "content": "存储型、反射型、DOM 型。防范：输出编码/转义、CSP、HttpOnly Cookie 减窃取、避免 innerHTML 拼接不可信内容、模板框架默认转义、对富文本用白名单过滤。输入校验是纵深防御的一环，不能单靠前端。"
+      }
+    },
+    {
+      "id": "fe-int-csrf",
+      "tags": ["安全"],
+      "question": { "type": "text", "content": "CSRF 是什么？常见防御手段？" },
+      "answer": {
+        "type": "text",
+        "content": "跨站请求伪造：诱导用户浏览器携带 Cookie 向目标站发起非预期请求。防御：CSRF Token、SameSite Cookie、关键操作二次验证、校验 Origin/Referer、改用非 Cookie 的令牌鉴权（如 Authorization 头）等。"
+      }
+    },
+    {
+      "id": "fe-int-webpack-vite",
+      "tags": ["工程化"],
+      "question": { "type": "text", "content": "Vite 开发时为什么往往比传统 Webpack 冷启动更快？" },
+      "answer": {
+        "type": "text",
+        "content": "开发态 Vite 利用原生 ESM：按请求即时编译单模块，避免先打整包；依赖预构建（esbuild）快。Webpack 开发常需先构建依赖图与 bundle。生产构建 Vite 仍多用 Rollup 打包，与「开发快」是不同环节。"
+      }
+    },
+    {
+      "id": "fe-int-react-fiber",
+      "tags": ["React"],
+      "question": { "type": "text", "content": "React Fiber 架构主要解决了什么问题？" },
+      "answer": {
+        "type": "text",
+        "content": "将渲染工作拆成可中断、可恢复的小单元，配合优先级调度，避免长时间阻塞主线程，利于并发特性、Suspense、时间切片与更平滑的 UI 更新。 reconciler 从栈递归改为链表式 Fiber 节点遍历。"
+      }
+    },
+    {
+      "id": "fe-int-react-key",
+      "tags": ["React"],
+      "question": { "type": "text", "content": "列表渲染中 key 的作用？用 index 当 key 有何风险？" },
+      "answer": {
+        "type": "text",
+        "content": "key 帮助 React 识别同一类型子节点的身份，以复用 DOM/状态并最小化更新。列表重排、增删若用 index，可能导致错误复用（输入框焦点/内部 state 错乱）、性能退化。稳定且唯一的业务 id 更佳。"
+      }
+    },
+    {
+      "id": "fe-int-hooks-rules",
+      "tags": ["React"],
+      "question": { "type": "text", "content": "Hooks 的两条规则是什么？为什么要遵守？" },
+      "answer": {
+        "type": "text",
+        "content": "只在函数顶层调用，不在循环、条件或嵌套函数中随意调用；只在 React 函数组件或自定义 Hook 中调用。原因：Hooks 依赖每次渲染以相同顺序建立「状态槽位」，违反顺序会导致状态错位或不可预期行为。"
+      }
+    },
+    {
+      "id": "fe-int-useeffect-deps",
+      "tags": ["React"],
+      "question": { "type": "text", "content": "useEffect 依赖数组为空、省略、以及包含对象/函数时分别应注意什么？" },
+      "answer": {
+        "type": "text",
+        "content": "[]：仅在挂载/卸载（若返回清理函数）运行，适合一次性订阅。省略依赖：每次渲染后都执行（易踩性能与无限循环）。对象/函数引用每次新建会触发 effect，需 useMemo/useCallback 稳定引用或拆原始依赖。eslint-plugin-react-hooks 可帮助校验。"
+      }
+    },
+    {
+      "id": "fe-int-controlled-input",
+      "tags": ["React"],
+      "question": { "type": "text", "content": "受控组件与非受控组件的区别？" },
+      "answer": {
+        "type": "text",
+        "content": "受控：表单值由 React state 驱动，onChange 更新 state，单一数据源。非受控：DOM 自身持有值，用 ref 读取。受控更易校验与联动；非受控适合简单表单或与第三方集成。file input 等场景常混合使用。"
+      }
+    },
+    {
+      "id": "fe-int-virtual-dom",
+      "tags": ["React", "原理"],
+      "question": { "type": "text", "content": "虚拟 DOM 一定更快吗？它的价值是什么？" },
+      "answer": {
+        "type": "text",
+        "content": "不一定比手写精细 DOM 操作更快；价值在于声明式 UI、批量 diff 减少直接操作次数、跨平台渲染（Native 等）以及配合框架调度。性能瓶颈常在业务逻辑、大数据列表与布局抖动，需测量后优化（memo、虚拟列表等）。"
+      }
+    },
+    {
+      "id": "fe-int-ssr-csr-ssg",
+      "tags": ["工程化", "性能"],
+      "question": { "type": "text", "content": "CSR、SSR、SSG 各是什么？如何取舍？" },
+      "answer": {
+        "type": "text",
+        "content": "CSR：客户端渲染，首屏依赖 JS 下载执行，交互强。SSR：服务端出 HTML，首屏与 SEO 好，服务器成本与 TTFB 需权衡。SSG：构建时生成静态页，适合内容稳定站点。现代框架常混合：ISR、流式 SSR、边缘渲染等按路由选择。"
+      }
+    },
+    {
+      "id": "fe-int-web-vitals",
+      "tags": ["性能"],
+      "question": { "type": "text", "content": "Core Web Vitals 常见指标有哪些？各自衡量什么？" },
+      "answer": {
+        "type": "text",
+        "content": "LCP：最大内容绘制，加载性能。INP（替代 FID）：交互到下次绘制的响应性。CLS：累计布局偏移，视觉稳定性。优化方向：资源优先级、代码分割、图片尺寸与占位、减少主线程长任务、字体与广告预留空间等。"
+      }
+    },
+    {
+      "id": "fe-int-cache-headers",
+      "tags": ["网络", "性能"],
+      "question": { "type": "text", "content": "HTTP 缓存中 Cache-Control 与 ETag/Last-Modified 如何配合？" },
+      "answer": {
+        "type": "text",
+        "content": "Cache-Control 定义缓存策略（max-age、no-store、stale-while-revalidate 等）。过期后可用协商缓存：If-None-Match + ETag 或 If-Modified-Since + Last-Modified，304 省带宽。HTML 常 no-cache/短缓存，带 hash 的静态资源可长期 immutable。"
+      }
+    },
+    {
+      "id": "fe-int-semantic-a11y",
+      "tags": ["HTML", "可访问性"],
+      "question": { "type": "text", "content": "语义化 HTML 对可访问性（a11y）有什么帮助？" },
+      "answer": {
+        "type": "text",
+        "content": "正确标题层级、landmark（main/nav）、按钮与链接语义、表单 label 关联等，使读屏软件能理解结构与操作意图，提升键盘导航与 SEO。div+click 伪按钮缺少角色与键盘支持，需补 role/tabIndex 与键盘事件或用原生控件。"
+      }
+    },
+    {
+      "id": "fe-int-aria-use",
+      "tags": ["可访问性"],
+      "question": { "type": "text", "content": "ARIA 是什么？「能用原生元素就不用 ARIA」指什么？" },
+      "answer": {
+        "type": "text",
+        "content": "Accessible Rich Internet Applications：补充角色、状态、关系的属性，帮助辅助技术理解动态 UI。原生 button/input 已内置可访问行为；滥用 ARIA 或「aria 化 div」若未同步键盘与焦点会适得其反。优先语义标签，必要时再增强。"
+      }
+    },
+    {
+      "id": "fe-int-typescript-structural",
+      "tags": ["TypeScript"],
+      "question": { "type": "text", "content": "TypeScript 的类型兼容是名义（nominal）还是结构（structural）？举例说明。" },
+      "answer": {
+        "type": "text",
+        "content": "结构类型：只要形状满足即可赋值，名字无关。例如 {x:number} 可赋给同样要求 x 的接口。与 Java 等名义类型不同。泛型、私有成员（名义化片段）、品牌类型（branding）是面试进阶点。"
+      }
+    },
+    {
+      "id": "fe-int-ts-utility",
+      "tags": ["TypeScript"],
+      "question": { "type": "text", "content": "Partial、Pick、Omit、Record 各有什么用途？" },
+      "answer": {
+        "type": "text",
+        "content": "Partial<T>：所有属性可选。Pick<T,K>：选子集键。Omit<T,K>：排除键。Record<K,V>：构造键到值的映射类型。常用于表单草稿、DTO 裁剪、字典类型等，减少重复手写类型。"
+      }
+    },
+    {
+      "id": "fe-int-restful",
+      "tags": ["网络", "后端协作"],
+      "question": { "type": "text", "content": "RESTful API 设计中常用 HTTP 动词与状态码如何体现资源操作？" },
+      "answer": {
+        "type": "text",
+        "content": "GET 安全幂等取资源；POST 创建；PUT/PATCH 更新（整体/部分）；DELETE 删除。2xx 成功，201 Created，204 No Content；4xx 客户端错误如 400/401/403/404；5xx 服务端错误。资源用名词路径、版本与分页等属设计细节，面试可结合幂等与缓存讨论 GET。"
+      }
+    }
+  ]
+}
